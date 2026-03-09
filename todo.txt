@@ -1,0 +1,16 @@
+1. add all upgrades to save/load states
+
+2. figure out the other 2 compiler upgrades 
+
+3. add functionality for compiler upgrades (and fix text stuff in index.html)
+
+4. figure out the stack and kernel upgrades
+
+5. implement stack/kernel upgrades (fix text and stuff in index.html)
+
+6. cost to get next prestige currency instead of current one
+
+7. more fully build a settings tab -> build out functionality for import/export data
+
+8. color palate the whole display for more fun look to the game. 
+

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="keywords"
+      content="game, incremental, Recursive, points, progression, incremental game"
+    />
+    <meta name="author" content="Dylemperor" />
+    <meta
+      name="copyright"
+      content="Copyright © 2025 Dylemperor. Licensed under the MIT License."
+    />
+    <meta name="description" content="A Recursive Idle game" />
+    <meta name="author" content="Dylan Cowell" />
+    <title>Recursive Idle</title>
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <link rel="stylesheet" href="src/game.css" />
+  </head>
+  <body>
+    <div class="game-container">
+      <main class="main-view">
+        <!-- Left: Prestige panel inside main view -->
+        <aside class="prestige-panel">
+          <div class="prestige-currency-display">
+            <span>Pointers: <strong id="disp-pointers">0.00</strong></span>
+            <span>Call stack: <strong id="disp-callstack">0.00</strong></span>
+            <span>Root access: <strong id="disp-root">0.00</strong></span>
+          </div>
+          <button
+            type="button"
+            class="prestige-btn"
+            data-layer="1"
+            title="Compile: reset points for Pointers at 1 Billion points. Pointers (p) multiply your production and unlock compiler upgrades. "
+          > 
+            Compile for <span class="prestige-amount" data-currency="pointers">1</span> Pointer
+          </button>
+          <button
+            type="button"
+            class="prestige-btn"
+            data-layer="2"
+            title="Collapse: reset points and Pointers for Call Stack Expansions for 1000 pointers. Call stack expansions make each a/b/r/d upgrade stronger."
+          >
+            Collapse to gain <span class="prestige-amount" data-currency="callStack">1</span> call stack expansion
+          </button>
+          <button
+            type="button"
+            class="prestige-btn"
+            data-layer="3"
+            title="Kernel reset: reset everything for Root Access for 1000 Call Stack Expansions. Root access increases Pointers gained when you Compile."
+          >
+            Kernel reset for <span class="prestige-amount" data-currency="rootAccess">1</span> root access
+          </button>
+        </aside>
+
+        <!-- Rest of game area -->
+        <div class="main-content">
+          <!-- Top: Currency + Production (middle) and Recursion viz (right) -->
+          <header class="top-row">
+          <section class="currency-section">
+            <h2 class="currency-label">Points</h2>
+            <p class="currency-value"><span id="points">0</span></p>
+            <p class="production-value">Production: <span id="production">0</span> / second</p>
+            <div class="formula-preview" id="formula-preview">x += [(a×b)×r]<sup>d</sup></div>
+          </section>
+          <section class="recursion-section">
+            <h3 class="recursion-title">Recursion Number <span id="recursion-depth">(0)</span></h3>
+            <div class="recursion-visual" id="recursion-visual">
+              <!-- Nested boxes filled by JS -->
+            </div>
+            <p class="recursion-formula-label">Recursion formula <span id="recursion-formula-text">(x=x+1)</span></p>
+            <div class="main-formula-box" id="main-formula-box">
+              formula → <strong>p × [(a×b)×r]<sup>d</sup></strong>
+            </div>
+          </section>
+          </header>
+
+          <!-- Bottom right: Upgrades -->
+          <section class="upgrades-section">
+          <h3 class="upgrades-title">Upgrades</h3>
+          <div class="upgrades-layout">
+            <nav class="upgrade-tabs">
+              <button type="button" class="upgrade-tab active" data-tab="basic">Basic Upgrades</button>
+              <button type="button" class="upgrade-tab" data-tab="compiler">Compiler Upgrades</button>
+              <button type="button" class="upgrade-tab" data-tab="stack">Stack Upgrades</button>
+              <button type="button" class="upgrade-tab" data-tab="kernel">Kernel Upgrades</button>
+            </nav>
+            <div class="upgrade-panels">
+              <div class="upgrade-panel active" data-panel="basic" id="panel-basic">
+                <div class="upgrade-card" data-upgrade="a">
+                  <span class="upgrade-name">Increase recursive formula sum (a)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">10</span> points</span>
+                  <span class="upgrade-effect">a = <span class="effect-value">1</span></span>
+                </div>
+                <div class="upgrade-card" data-upgrade="b">
+                  <span class="upgrade-name">Increase recursive formula product (b)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">25</span> points</span>
+                  <span class="upgrade-effect">b = <span class="effect-value">1</span></span>
+                </div>
+                <div class="upgrade-card" data-upgrade="r">
+                  <span class="upgrade-name">Increase number of recursions [r]</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">50</span> points</span>
+                  <span class="upgrade-effect">r = <span class="effect-value">1</span></span>
+                </div>
+                <div class="upgrade-card" data-upgrade="d">
+                  <span class="upgrade-name">Increase recursion depth (d)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">100</span> points</span>
+                  <span class="upgrade-effect">d = <span class="effect-value">1</span></span>
+                </div>
+              </div>
+
+              <div class="upgrade-panel" data-panel="compiler" id="panel-compiler">
+                <div class="upgrade-card" data-upgrade="p">
+                  <span class="upgrade-name">Increase boost from Pointers (p)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">5</span> pointers</span>
+                  <span class="upgrade-effect">p = <span class="effect-value">1</span></span>
+                </div>
+                <div class="upgrade-card" data-upgrade="compilerUpgrade2">
+                  <span class="upgrade-name">Increase Effectivness of upgrade (a)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">10</span> pointers</span>
+                  <span class="upgrade-effect">cUp2 = <span class="effect-value">1</span></span>
+                </div>
+                <div class="upgrade-card" data-upgrade="compilerUpgrade3">
+                  <span class="upgrade-name">Increase boost from Pointers (p)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">10</span> pointers</span>
+                  <span class="upgrade-effect">cUp3 = <span class="effect-value">1</span></span>
+                </div>
+                <div class="upgrade-card" data-upgrade="compilerUpgrade4">
+                  <span class="upgrade-name">Increase boost from Pointers (p)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">10</span> pointers</span>
+                  <span class="upgrade-effect">cUp4 = <span class="effect-value">1</span></span>
+                </div>
+              </div>
+
+              <div class="upgrade-panel" data-panel="stack" id="panel-stack">
+                <p class="tab-hint">Spend Call Stack Expansions here. Unlocks after first Collapse.</p>
+                <div class="upgrade-card" data-upgrade="">
+                  <span class="upgrade-name">Increase boost from Pointers (p)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">5</span> pointers</span>
+                  <span class="upgrade-effect">p = <span class="effect-value">1</span></span>
+                </div><div class="upgrade-card" data-upgrade="p">
+                  <span class="upgrade-name">Increase boost from Pointers (p)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">5</span> pointers</span>
+                  <span class="upgrade-effect">p = <span class="effect-value">1</span></span>
+                </div><div class="upgrade-card" data-upgrade="p">
+                  <span class="upgrade-name">Increase boost from Pointers (p)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">5</span> pointers</span>
+                  <span class="upgrade-effect">p = <span class="effect-value">1</span></span>
+                </div><div class="upgrade-card" data-upgrade="p">
+                  <span class="upgrade-name">Increase boost from Pointers (p)</span>
+                  <span class="upgrade-cost">Cost: <span class="cost-value">5</span> pointers</span>
+                  <span class="upgrade-effect">p = <span class="effect-value">1</span></span>
+                </div>
+              </div>
+
+              <div class="upgrade-panel" data-panel="kernel" id="panel-kernel">
+                <p class="tab-hint">Spend Root Access here. Unlocks after first Kernel reset.</p>
+              </div>
+            </div>
+          </div>
+          </section>
+          <div class="settings-bar">
+            <button type="button" id="settings-btn" class="settings-btn">
+              Settings
+            </button>
+          </div>
+          <div class="settings-panel" id="settings-panel">
+            <div class="settings-panel-content">
+              <h3 class="settings-title">Settings</h3>
+              <p class="settings-warning">
+                Resetting will erase your current run, including all prestige currencies
+                and upgrades. This cannot be undone.
+              </p>
+              <button type="button" id="reset-game-btn" class="settings-reset-btn">
+                Reset game
+              </button>
+              <button type="button" id="close-settings-btn" class="settings-close-btn">
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="src/game.js"></script>
+  </body>
+</html>
